@@ -2,11 +2,11 @@
 
 [![CRA Status](https://img.shields.io/badge/CRA-Exempt%20(pure%20OSS)-informational)](./CRA-EXEMPTION.md)
 [![License](https://img.shields.io/badge/License-CC--BY--4.0-blue?style=flat-square)](./LICENSE)
-[![Version](https://img.shields.io/badge/Version-2026.08-brightgreen?style=flat-square)](./README.md)
+[![Version](https://img.shields.io/badge/Version-2026.12-brightgreen?style=flat-square)](./README.md)
 
 ![](assets/social/0b101e03-cd96-4452-92c8-ec5f11e65a46-2.png)
 
-Welcome to ESP32Features, a guide and repository for the current ESP32 SoC family from Espressif Systems. This README provides an overview table of the relevant ESP32 models, based on the official Espressif datasheets and documentation (as of July 2026). The ESP32 series includes a wide range of microcontrollers optimized for IoT applications, edge computing, low-power sensors, and industrial systems - from legacy all-rounders like the classic ESP32 to modern RISC‑V‑based chips with Wi‑Fi 6, Bluetooth 5.4, and multi-protocol support (e.g., Zigbee/Thread for Matter-compatible smart homes).
+Welcome to ESP32Features, a guide and repository for the current ESP32 SoC family from Espressif Systems. This README provides an overview table of the relevant ESP32 models, based on the official Espressif datasheets and documentation (as of December 2026). The ESP32 series includes a wide range of microcontrollers optimized for IoT applications, edge computing, low-power sensors, and industrial systems - from legacy all-rounders like the classic ESP32 to modern RISC‑V‑based chips with Wi‑Fi 6, Bluetooth 5.4, and multi-protocol support (e.g., Zigbee/Thread for Matter-compatible smart homes).
 
 ## Why ESP32Features?
 
@@ -32,13 +32,24 @@ The table below summarizes the core features. For detailed analyses, see the fol
 - [Hardware Lifecycle Management & Practical Soft-Fade-out Combinations](#hardware-lifecycle-management--practical-soft-fade-out-combinations)
 - [References & Further Reading](#references--further-reading)
 
-### Disclaimer 2026
-The following models have been announced by Espressif since September 2025 and are **already included in the table below**:
-- **ESP32‑E22** – Tri‑Band Wi‑Fi 6E + Dual‑Mode Bluetooth 5.4 Connectivity Co‑Processor (RCP) – available since Jan 2026, Wi‑Fi 6E‑certified since Jun 2026
-- **ESP32‑H21** – Ultra‑Low‑Power BLE 5 + 802.15.4 SoC – available with preview support in ESP‑IDF v6.0 since March 2026
-- **ESP32‑S31** – Dual‑Core RISC‑V SoC with Wi‑Fi 6, BT 5.4, 802.15.4, Gigabit Ethernet, and advanced HMI features – announced in March 2026, release pending
+### Disclaimer 2026 / 2027
 
-**Additional future models** (beyond those listed above) have **not** been announced by Espressif at this time. This list will be updated as new products are announced.
+The following models have been announced by Espressif since September 2025 and are **already included in the table below**:
+
+- **ESP32-E22** – Tri-Band Wi-Fi 6E + Dual-Mode Bluetooth 5.4 Connectivity Co-Processor (RCP) – available since January 2026, Wi-Fi 6E-certified since June 2026
+- **ESP32-H21** – Ultra-Low-Power BLE 5 + 802.15.4 SoC – available with preview support in ESP-IDF v6.0 since March 2026
+- **ESP32-S31** – Dual-Core RISC-V SoC with Wi-Fi 6, BT 5.4, 802.15.4, Gigabit Ethernet, and advanced HMI features – announced in March 2026, in mass production since July 2026
+
+**Additional models** were announced / teased by Espressif on 15 December 2026 in the CES 2027 preview (first public presentation planned at CES 2027, 6–9 January 2027). These are **not yet** included in the table, as no detailed specifications, datasheets or availability information have been published so far:
+
+- **ESP32-P5** – High-performance RISC-V application processor with Linux-level compute capability, advanced image/audio/video processing and HD display support
+- **ESP32-S5** – Focus on multi-protocol wireless connectivity, edge AI and multimedia processing
+- **ESP32-C51** – Targeted at battery-powered devices: low-power + multi-protocol wireless
+- **ESP32-A1** – Highly integrated low-power audio codec chip (multi-channel audio capture, low-power voice detection, high-fidelity audio output)
+
+This list will be updated as soon as further official information (datasheets, specifications, availability) is released by Espressif.
+
+Source: [Espressif CES 2027 Preview](https://www.espressif.com/zh-hans/news/CES_2027_Meet) (15 December 2026).
 
 ---
 
@@ -79,7 +90,7 @@ The following models have been announced by Espressif since September 2025 and a
 
 ## Deep sleep
 
-The information is based on the Espressif SoC product portfolio and the official datasheets (as of July 2026). The structure takes into account the specific characteristics of the new models (e.g., C61 as a single‑core Wi‑Fi 6 low‑power, H4 as a dual‑core low‑power with 802.15.4, E22 as RCP with host‑controlled power management, H21 as ultra‑low‑power BLE/802.15.4 SoC). Since the exact deep sleep power consumption values for C61 and H4 are not explicitly stated in the portfolio, these are estimated based on similar models (C6/H2) and marked accordingly.
+The information is based on the Espressif SoC product portfolio and the official datasheets (as of December 2026). The structure takes into account the specific characteristics of the new models (e.g., C61 as a single‑core Wi‑Fi 6 low‑power, H4 as a dual‑core low‑power with 802.15.4, E22 as RCP with host‑controlled power management, H21 as ultra‑low‑power BLE/802.15.4 SoC). Since the exact deep sleep power consumption values for C61 and H4 are not explicitly stated in the portfolio, these are estimated based on similar models (C6/H2) and marked accordingly.
 
 ### Details
 
@@ -399,7 +410,7 @@ primary sources at time of writing - flagged as TBD rather than estimated.*
 
 ## Thorough evaluation of each model
 
-Based on the official Espressif datasheets (as of July 2026) and the details collected from the sources, each ESP32 model is analyzed in terms of its advantages and disadvantages. The focus is on **key usability**, i.e., how the features (architecture, memory, radios, interfaces, power) optimize the model for specific areas of application. The evaluation takes into account factors such as performance, energy efficiency, cost, compatibility (e.g., RISC‑V vs. Xtensa), wireless options, and peripherals. Models with RISC‑V are future‑oriented (better for open source), while Xtensa is established. Newer models (C series, H2, P4, **E22, H21, S31**) emphasize low power and multi‑protocol (e.g., Matter), while older models (Classic, S2, S3) are more general but consume more power.
+Based on the official Espressif datasheets (as of December 2026) and the details collected from the sources, each ESP32 model is analyzed in terms of its advantages and disadvantages. The focus is on **key usability**, i.e., how the features (architecture, memory, radios, interfaces, power) optimize the model for specific areas of application. The evaluation takes into account factors such as performance, energy efficiency, cost, compatibility (e.g., RISC‑V vs. Xtensa), wireless options, and peripherals. Models with RISC‑V are future‑oriented (better for open source), while Xtensa is established. Newer models (C series, H2, P4, **E22, H21, S31**) emphasize low power and multi‑protocol (e.g., Matter), while older models (Classic, S2, S3) are more general but consume more power.
 
 #### ESP32
 - **Focus**: All‑rounder for wireless networks and legacy applications; strong in Wi‑Fi + BT Classic/LE combinations with Ethernet/CAN.
