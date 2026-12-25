@@ -1071,7 +1071,7 @@ The following table summarises the **hardware‑accelerated cryptographic featur
 - ESP32‑P4
 - ESP32‑E22
 - ESP32‑H21
-- ESP32‑S31 (announced)
+- ESP32‑S31
 
 Software support for X25519 and Ed25519 is available in ESP‑IDF via **Mbed TLS** and **wolfSSL**.
 
@@ -1086,7 +1086,7 @@ Software support for X25519 and Ed25519 is available in ESP‑IDF via **Mbed TLS
 | **Best compromise (performance + security)** | **ESP32‑S3** | Dual‑core, ECC HW, good for Kyber in SW |
 | **Ultra‑low‑power with ECC Secure Boot** | **ESP32‑H2** / **H21** | 7 µA / 5 µA deep sleep, ECC‑based |
 | **Low‑cost PQC evaluation** | **ESP32‑C3** | Affordable, RISC‑V, liboqs‑compatible |
-| **Future‑proof (PUF + TEE)** | **ESP32‑S31** (announced) | RAM‑based PUF + TEE (specs pending) |
+| **Future‑proof (PUF + TEE)** | **ESP32‑S31** | RAM‑based PUF + TEE |
 
 #### 7. Practical Implementation – PQC on ESP32 Today
 
