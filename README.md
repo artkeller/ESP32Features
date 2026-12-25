@@ -231,19 +231,19 @@ The overview table lists radio capability by keyword only ("Wi-Fi 6", "BT 5.4", 
 
 | Model | Wi-Fi | Bluetooth | 802.15.4 (Thread / Zigbee) | Coexistence | Notes |
 |-------|-------|-----------|----------------------------|-------------|-------|
-| ESP32 | Wi-Fi 4 (802.11 b/g/n), 2.4 GHz | Classic + LE 4.2 (upgradable) | — | Time-sliced | Legacy dual-mode |
-| ESP32-S2 | Wi-Fi 4, 2.4 GHz | — | — | — | Wi-Fi only |
-| ESP32-S3 | Wi-Fi 4, 2.4 GHz | LE 5.0 | — | Time-sliced | — |
-| ESP32-C2 | Wi-Fi 4, 2.4 GHz (up to 72.2 Mbps) | LE 5.3 | — | Time-sliced | — |
-| ESP32-C3 | Wi-Fi 4, 2.4 GHz | LE 5.0 | — | Time-sliced | — |
+| ESP32 | Wi-Fi 4 (802.11 b/g/n), 2.4 GHz | Classic + LE 4.2 (upgradable) | - | Time-sliced | Legacy dual-mode |
+| ESP32-S2 | Wi-Fi 4, 2.4 GHz | - | - | - | Wi-Fi only |
+| ESP32-S3 | Wi-Fi 4, 2.4 GHz | LE 5.0 | - | Time-sliced | - |
+| ESP32-C2 | Wi-Fi 4, 2.4 GHz (up to 72.2 Mbps) | LE 5.3 | - | Time-sliced | - |
+| ESP32-C3 | Wi-Fi 4, 2.4 GHz | LE 5.0 | - | Time-sliced | - |
 | ESP32-C5 | Wi-Fi 6 dual-band (2.4 + 5 GHz, 802.11 a/b/g/n/ac/ax), 20 MHz HE | LE (Core 6.0 certified), Mesh 1.1, Coded PHY, up to 20 dBm | Yes (Thread 1.4, Zigbee 3.0) | Time-sliced | Dual-band + multi-protocol |
 | ESP32-C6 | Wi-Fi 6 (2.4 GHz only, 802.11 b/g/n/ax), 20 MHz HE | LE 5.3, Mesh, Coded PHY, up to 20 dBm | Yes (Thread 1.3, Zigbee 3.0) | Time-sliced | Matter reference chip |
-| ESP32-C61 | Wi-Fi 6 (2.4 GHz) | LE (Core 6.0) | — | Time-sliced | No 802.15.4 |
-| ESP32-H2 | — | LE 5.3, Mesh | Yes (Thread 1.4, Zigbee 3.0) | Time-sliced | Ultra-low-power Thread/Zigbee |
-| ESP32-H4 | — | LE 5.4 | Yes | Time-sliced | — |
-| ESP32-H21 | — | LE 5 | Yes (Thread / Zigbee) | Time-sliced | Ultra-low-power evolution of H2 |
-| ESP32-P4 | — | — | — | — | No integrated radio |
-| ESP32-E22 | Wi-Fi 6E tri-band (2.4 + 5 + 6 GHz) | Classic + LE 5.4 | — | Host-managed | RCP (connectivity co-processor) |
+| ESP32-C61 | Wi-Fi 6 (2.4 GHz) | LE (Core 6.0) | - | Time-sliced | No 802.15.4 |
+| ESP32-H2 | - | LE 5.3, Mesh | Yes (Thread 1.4, Zigbee 3.0) | Time-sliced | Ultra-low-power Thread/Zigbee |
+| ESP32-H4 | - | LE 5.4 | Yes | Time-sliced | - |
+| ESP32-H21 | - | LE 5 | Yes (Thread / Zigbee) | Time-sliced | Ultra-low-power evolution of H2 |
+| ESP32-P4 | - | - | - | - | No integrated radio |
+| ESP32-E22 | Wi-Fi 6E tri-band (2.4 + 5 + 6 GHz) | Classic + LE 5.4 | - | Host-managed | RCP (connectivity co-processor) |
 | ESP32-S31 | Wi-Fi 6 (2.4 GHz) | Classic + LE 5.4 | Yes (Thread 1.4, Zigbee 3.0) | Time-sliced | Full multi-protocol + HMI |
 
 ### Wi-Fi
