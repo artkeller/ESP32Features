@@ -223,52 +223,55 @@ The information is based on the Espressif SoC product portfolio and the official
 
 ## Radio & Connectivity
 
-*Status: Structure and placeholders - datasheet verification in progress.*
+*Status: Filled from official Espressif datasheets and ESP-IDF coexistence documentation (as of December 2026).*
 
-The overview table lists radio capability by keyword only ("Wi-Fi 6", 
-"BT 5.4", "802.15.4"), which glosses over version-level differences, 
-coexistence behavior, and protocol maturity that matter for real product 
-decisions - the same gap this repo already closed for USB, crypto hardware, 
-and RMT. This section breaks radio capability down per protocol family.
-
-### Wi-Fi
-
-*TBD - standard revision (b/g/n/ax), channel bandwidth (20/40 MHz), TX power, 
-antenna diversity support, and Wi-Fi 6E (6 GHz) availability per model.*
-
-### Bluetooth
-
-*TBD - BT version (4.2/5.0/5.3/5.4), LE-only vs. LE+Classic (BR/EDR), 
-Bluetooth Mesh support, and long-range (Coded PHY) support per model.*
-
-### 802.15.4 (Zigbee / Thread / Matter)
-
-802.15.4 is the low-level radio standard underneath both Zigbee and Thread - 
-having the radio does not automatically mean full protocol-stack support, and 
-this distinction is a common source of confusion for anyone approaching Matter 
-for the first time.
-
-*TBD - this subsection will explain, in the same style as the Interfaces 
-section:*
-- *what 802.15.4 actually is, and how it differs from Wi-Fi/Bluetooth at the 
-  radio level (channel structure, data rate, mesh topology implications)*
-- *the relationship between 802.15.4 (radio) → Zigbee/Thread (network layer) 
-  → Matter (application layer) - since these are frequently conflated*
-- *which models have 802.15.4 radio hardware at all, and which of those have 
-  a qualified/certified Thread or Zigbee stack available in ESP-IDF, since 
-  radio presence and protocol-stack maturity are not the same claim*
-
-### Multi-Radio Coexistence
-
-*TBD - for chips with more than one radio (Wi-Fi + BT, or Wi-Fi + BT + 
-802.15.4), whether radios operate time-sliced (mutually exclusive) or with 
-genuine concurrent operation, since this materially affects achievable 
-throughput and latency in Matter-style multi-protocol devices.*
+The overview table lists radio capability by keyword only ("Wi-Fi 6", "BT 5.4", "802.15.4"). This section breaks it down by protocol family with the version-level detail that actually matters for product decisions.
 
 ### Summary
 
-*TBD - cross-model table once the subsections above are populated: Wi-Fi 
-standard, BT version, 802.15.4 presence, coexistence mode, per model.*
+| Model | Wi-Fi | Bluetooth | 802.15.4 (Thread / Zigbee) | Coexistence | Notes |
+|-------|-------|-----------|----------------------------|-------------|-------|
+| ESP32 | Wi-Fi 4 (802.11 b/g/n), 2.4 GHz | Classic + LE 4.2 (upgradable) | — | Time-sliced | Legacy dual-mode |
+| ESP32-S2 | Wi-Fi 4, 2.4 GHz | — | — | — | Wi-Fi only |
+| ESP32-S3 | Wi-Fi 4, 2.4 GHz | LE 5.0 | — | Time-sliced | — |
+| ESP32-C2 | Wi-Fi 4, 2.4 GHz (up to 72.2 Mbps) | LE 5.3 | — | Time-sliced | — |
+| ESP32-C3 | Wi-Fi 4, 2.4 GHz | LE 5.0 | — | Time-sliced | — |
+| ESP32-C5 | Wi-Fi 6 dual-band (2.4 + 5 GHz, 802.11 a/b/g/n/ac/ax), 20 MHz HE | LE (Core 6.0 certified), Mesh 1.1, Coded PHY, up to 20 dBm | Yes (Thread 1.4, Zigbee 3.0) | Time-sliced | Dual-band + multi-protocol |
+| ESP32-C6 | Wi-Fi 6 (2.4 GHz only, 802.11 b/g/n/ax), 20 MHz HE | LE 5.3, Mesh, Coded PHY, up to 20 dBm | Yes (Thread 1.3, Zigbee 3.0) | Time-sliced | Matter reference chip |
+| ESP32-C61 | Wi-Fi 6 (2.4 GHz) | LE (Core 6.0) | — | Time-sliced | No 802.15.4 |
+| ESP32-H2 | — | LE 5.3, Mesh | Yes (Thread 1.4, Zigbee 3.0) | Time-sliced | Ultra-low-power Thread/Zigbee |
+| ESP32-H4 | — | LE 5.4 | Yes | Time-sliced | — |
+| ESP32-H21 | — | LE 5 | Yes (Thread / Zigbee) | Time-sliced | Ultra-low-power evolution of H2 |
+| ESP32-P4 | — | — | — | — | No integrated radio |
+| ESP32-E22 | Wi-Fi 6E tri-band (2.4 + 5 + 6 GHz) | Classic + LE 5.4 | — | Host-managed | RCP (connectivity co-processor) |
+| ESP32-S31 | Wi-Fi 6 (2.4 GHz) | Classic + LE 5.4 | Yes (Thread 1.4, Zigbee 3.0) | Time-sliced | Full multi-protocol + HMI |
+
+### Wi-Fi
+
+- **Wi-Fi 4 (802.11 b/g/n)**: Classic ESP32, S2, S3, C2, C3. 2.4 GHz only, typically 20/40 MHz.
+- **Wi-Fi 6 (802.11ax)**: C5 (dual-band 2.4/5 GHz), C6 (2.4 GHz only), C61 (2.4 GHz), S31 (2.4 GHz). 20 MHz HE non-AP mode is the common IoT configuration; OFDMA, TWT, and downlink MU-MIMO are supported where documented.
+- **Wi-Fi 6E**: E22 (tri-band 2.4/5/6 GHz) as RCP.
+- Antenna diversity and 802.11mc FTM are available on selected models (notably C5/C6).
+- TX power is typically up to +20 dBm (model- and rate-dependent; see individual datasheets for spectral mask limits).
+
+### Bluetooth
+
+- **Classic + LE**: Classic ESP32 (4.2), E22 (5.4), S31 (5.4).
+- **LE only**: S3 (5.0), C2/C3 (5.0/5.3), C5 (Core 6.0 certified), C6 (5.3), C61 (Core 6.0), H2 (5.3), H4 (5.4), H21 (5).
+- Common LE features on modern chips: Coded PHY (long range), advertising extensions, multiple advertising sets, Bluetooth Mesh, direction finding (AoA/AoD) on C5 and later where specified.
+- No Bluetooth on S2 and P4.
+
+### 802.15.4 (Zigbee / Thread / Matter)
+
+802.15.4 is the low-level 2.4 GHz O-QPSK radio (250 kbps) underneath Zigbee and Thread. Radio presence does not automatically equal full protocol-stack maturity.
+
+- **Hardware present**: C5, C6, H2, H4, H21, S31.
+- **Stack support in ESP-IDF**: Thread 1.3/1.4 and Zigbee 3.0 are available on the chips that have the radio (exact version per chip is listed in the summary table). Matter is supported via the ESP-Matter SDK on these platforms.
+- **No 802.15.4**: Classic ESP32, S2, S3, C2, C3, C61, P4, E22.
+
+### Multi-Radio Coexistence
+
+All chips with more than one radio on the 2.4 GHz band (Wi-Fi + BLE, or Wi-Fi + BLE + 802.15.4) use **time-division multiplexing** (time-sliced) on a single shared RF path. There is no genuine concurrent operation of the radios. ESP-IDF’s coexistence manager handles priority-based scheduling; performance under simultaneous heavy load is application-dependent and documented per chip in the ESP-IDF coexistence guide.
 
 ---
 
@@ -767,8 +770,11 @@ This accelerated timeline forces immediate action:
 | Entity | PQC Migration Target |
 |--------|----------------------|
 | **Google** | **2029** (internal) |
-| NSA (USA) | 2031 |
+| NSA (USA, National Security Systems) | 2031 (full use); new acquisitions from 2027 |
 | NIST (USA) | 2035 |
+| **BSI (Germany)** | End of 2030 (very high protection) / End of 2031 (classical-only key agreement) |
+
+> **Note (December 2026):** Both the NSA and the BSI have publicly increased the urgency of the transition (NSA advisory of 2 December 2026 calling for immediate acceleration; BSI statement of December 2026 recommending a swift and consistent move to quantum-safe cryptography). The formal deadlines themselves remain unchanged. For long-lived IoT and industrial devices, crypto-agility and hybrid schemes remain the practical response.
 
 The **“Harvest Now, Decrypt Later”** strategy is already in use: attackers collect encrypted data today to decrypt it later with a quantum computer. For security‑critical IoT and industrial applications, **action is required now**.
 
@@ -831,16 +837,24 @@ German security‑critical deployments - federal agencies, KRITIS operators, and
 
 TR‑02102 is updated annually; conformity claims should reference the specific edition (currently **2026‑01**).
 
-### A.4 Migration Deadlines (BSI, February 2026)
+### A.4 Migration Deadlines (BSI TR-02102-1, Version 2026-01)
 
-BSI has moved from a recommendation to a binding statement: migration to post-quantum cryptography is described as without alternative ("alternativlos"). For data requiring long-term confidentiality protection (high-protection-need categories), classical RSA/ECC without PQC hybridization must be phased out by end of 2030. This is more conservative than the NIST 2035 target and the NSA 2031 target referenced in Section 1.
+BSI TR-02102-1 (Version 2026-01, 23 January 2026) sets the following recommendations:
+
+- Classical-only key agreement (RSA, DH, ECDH) is recommended only until the **end of 2031**.
+- For applications with very high protection requirements, the transition to quantum-safe methods should be completed by the **end of 2030**.
+- Classical signature schemes are expected to remain recommended until the **end of 2035**.
+
+After these dates, classical mechanisms should only be used in hybrid combination with a post-quantum algorithm. BSI has described the migration as “alternativlos” (without alternative).
 
 | Entity | PQC Migration Target |
 |---|---|
 | Google | 2029 (internal) |
-| NSA (USA) | 2031 |
+| NSA (USA, NSS) | 2031 (full use); new acquisitions from 1 Jan 2027 |
 | NIST (USA) | 2035 |
-| **BSI (Germany, high-protection data)** | **End of 2030** |
+| **BSI (Germany)** | **End of 2030** (very high protection) / **End of 2031** (classical-only key agreement) |
+
+In December 2026 the BSI additionally recommended a swift and consistent transition to quantum-safe cryptography (citing AI advances), while confirming that no immediate widespread threat to currently deployed algorithms exists.
 
 ### A.5 Hybrid Requirement
 
